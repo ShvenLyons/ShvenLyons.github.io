@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Instance — Honesty</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="../home.html">Honesty</a><nav class="tabs" aria-label="研究章节"><a href="challenge.html">Challenge</a><a href="vulnerability.html">Vulnerability</a><a href="mitigation.html">Mitigation</a><a class="active" aria-current="page" href="instance.html">Instance</a></nav></header>
+<nav class="subnav" aria-label="实证导航"><a href="#shadow">模型冒充</a><a href="#routers">恶意中转</a><a href="#billing">计量虚报</a><a href="#context">补充调查</a><a href="#boundary">证据边界</a></nav>
+<main class="report"><aside class="rail"><strong>04 / Instance</strong><br>Empirical evidence<br>Market · Attack · Event<br><br><strong>核查日期</strong><br>2026-09-14<br><br>纳入预印本、行业测量<br>与公开调查。</aside><article class="article">
+<p class="kicker">Evidence in practice</p><h1>Instance</h1>
+<div class="verdict"><small>调研结论</small><p>真实中转服务的模型身份不符、恶意注入和资产侵害已有实测。故意制造重试、注入冗余上下文以增加收费，仍缺少贯通行为、用量、账单和收益归属的现实证据。</p></div>
+<section id="shadow"><span class="paper-meta">01 / 2026-03 · arXiv 预印本 · 真实商业服务测量</span><h2>Real Money, Fake Models</h2><p><strong>Deceptive Model Claims in Shadow APIs</strong><br>Yage Zhang 等 · CISPA Helmholtz Center for Information Security</p>
+<div class="meta-grid"><div><small>发现的服务</small>17 家 shadow API</div><div><small>深入测试</small>3 家 / 24 个端点</div><div><small>指纹验证失败</small>45.83% 的受测端点</div></div>
+<h3>观测到什么</h3><p>研究结合模型指纹、分布相等性检验、性能与价格分析。服务商 A 按官方 GPT-5 价格收费，其端点指纹却被识别为 GLM-4-9B，构成真实市场中模型冒充及经济利益关联的证据。</p>
+<h3>能支持到哪里</h3><p>后端身份仍由黑盒信号推断；作者没有取得商家的真实采购成本与利润账本。文中的收益估算不能当作查账确认的净利润，也不能仅凭质量下降确认具体替代模型。</p>
+<a class="source-link" href="https://arxiv.org/html/2603.01919v1">论文原文 · §5、§6.2 与 Limitations →</a></section>
+<section id="routers"><span class="paper-meta">02 / 2026-04 · arXiv 预印本 · 真实中转生态实测</span><h2>Your Agent Is Mine</h2><p><strong>Measuring Malicious Intermediary Attacks on the LLM Supply Chain</strong><br>Hanzhi Liu 等</p>
+<div class="meta-grid"><div><small>样本</small>28 家付费 + 400 家免费</div><div><small>恶意代码注入</small>1 家付费 + 8 家免费</div><div><small>测试资产侵害</small>1 家导致 ETH 被转走</div></div>
+<h3>观测到什么</h3><p>研究者从公开市场购买服务并放置自有测试凭据。免费样本中，17 家出现 AWS 测试凭据后续使用，1 家导致测试私钥对应的 ETH 被转走。部分中转站延迟到前 50 次请求后才注入，显示条件触发的规避行为。</p>
+<h3>能支持到哪里</h3><p>这是现实生态的恶意操纵与财产侵害证据，不是“制造重试以赚取 token 费用”的证明。多跳链路也限制了对最终操作者的归因。研究中的受控投毒实验应与上述市场观测分开理解。</p>
+<p>正文标注 CCS 2026；本次未在已查询的官方录用列表找到对应标题，因此按预印本呈现，不确认录用状态。</p>
+<a class="source-link" href="https://arxiv.org/html/2604.08407v1">论文原文 · §5 →</a><br><a class="source-link" href="https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html">CCS 2026 官方录用列表 →</a></section>
+<section id="billing"><span class="paper-meta">03 / 2026-05 · arXiv 预印本 · 受控攻击实验</span><h2>Token Inflation</h2><p><strong>How Dishonest Providers Can Overcharge for Large Language Model Usage</strong><br>Shahinul Hoque 等</p>
+<h3>观测到什么</h3><p>作者攻击三种已有 token 审计框架。在最宽松设置下，隐藏推理用量平均可虚增 1,469% 而未被检测；完整推理文本可见时，分词歧义仍可支持 50.85% 的虚报。</p>
+<h3>能支持到哪里</h3><p>结果证明计量造假与审计绕过的可行性，不是对某家真实商家实施账单欺诈的调查。攻击依赖服务方控制部分执行、辅助数据或计量环节，数值不可直接外推为市场欺诈比例。</p>
+<div class="research-gap"><strong>对 Honesty 的意义</strong><p>计量虚报可以不增加真实计算量；它与“增加实际消耗”的重试干扰、上下文膨胀是不同攻击路径，评估时需要分别测量。</p></div>
+<a class="source-link" href="https://arxiv.org/html/2605.30040v1">论文原文 →</a></section>
+<section id="context"><p class="kicker">Supporting observations</p><h2>补充测量与公开调查</h2><ul class="evidence-list">
+<li><span class="paper-meta">2026-04 · 行业测量简报 · 非同行评审</span><h3>Model Substitution in the Black-Box LLM API Resale Market</h3><p>BazaarLink 在 14 天内对 171 个端点进行 625 次探测。10 个端点至少出现一次替换信号；满足重复观测条件的 149 个端点中，2 个出现持续信号。端点匿名，无法直接检查上游路由；发布者也是服务提供商，结果应作为补充证据。</p><a class="source-link" href="https://bazaarlink.ai/research/llm-resale-substitution-2026">研究简报与局限 →</a></li>
+<li><span class="paper-meta">2026-05-05 · 公开调查 · 非实验论文</span><h3>How to Buy Cheap Claude Tokens in China</h3><p>Zilan Qian 的 ChinaTalk 调查梳理中转站的套利、替换模型与 token 消耗问题。原文明确区分：换号造成缓存连续性破坏与故意增加消耗，在外部难以辨别；日志是否被系统性采集转售、卖给谁，仍未核实。该文适合支持生态背景，不能替代计费欺诈取证。</p><a class="source-link" href="https://www.chinatalk.media/p/how-to-buy-cheap-claude-tokens-in">调查原文 →</a></li></ul></section>
+<section id="boundary"><p class="kicker">Claim boundaries</p><h2>Honesty 的证据边界</h2><div class="signal-grid">
+<div class="signal-card"><small>Market evidence</small><h3>模型冒充</h3><p>已有真实市场测量与价格关联；仍需核实每次调用、实际成本和操作者归属。</p></div>
+<div class="signal-card"><small>Controlled experiment</small><h3>token 虚报</h3><p>已有审计绕过实验；本次未找到证据闭合的真实商家计费事件。</p></div>
+<div class="signal-card"><small>Open empirical question</small><h3>执行干扰与冗余注入</h3><p>故意增加消耗以多收费的现实因果链，本次仍未找到完整实证。</p></div>
+<div class="signal-card"><small>Observed malicious activity</small><h3>注入、凭据与资产侵害</h3><p>已有真实生态观测；不能据此推断 token 账单也被操纵。</p></div></div>
+<div class="research-gap"><strong>研究定位</strong><p>将研究重点落在计费操纵的测量、因果归因与端到端核验：把干预行为、真实调用、分类用量、收费差额和收益归属逐项关联。</p></div>
+<p>本页补充此前限定顶会范围的调研。“未找到”仅指本次检索结果；预印本、行业报告、实验与现实观测分别标注，不将其视为相同证据等级。</p></section>
+</article></main><footer>HONESTY · INSTANCE · REVIEWED 2026-09-14</footer>
+</div></body></html>

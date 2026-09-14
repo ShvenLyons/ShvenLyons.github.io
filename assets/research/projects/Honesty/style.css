@@ -104,3 +104,15 @@ footer { padding: 22px 0 40px; color: var(--muted); border-top: 1px solid var(--
   .signal-card, .signal-card:nth-child(odd), .signal-card:nth-child(even) { min-height: auto; padding: 20px 0; border-right: 0; }
   h1 { letter-spacing: -.045em; }
 }
+
+/* Four peer chapters on the research landing page. */
+@media (min-width: 761px) {
+  .chapter-grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chapter-grid-four .chapter { padding: 30px; border-bottom: 1px solid var(--line); }
+  .chapter-grid-four .chapter:nth-child(even) { border-right: 0; }
+}
+.article section[id] { scroll-margin-top: 24px; }
+
+@media (max-width: 760px) {
+  .tabs { flex-wrap: wrap; column-gap: 16px; row-gap: 0; overflow-x: visible; }
+}
