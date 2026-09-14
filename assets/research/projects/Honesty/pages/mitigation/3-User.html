@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 用户侧异常检测 — Honesty</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="../../home.html">Honesty</a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="../challenge.html">Challenge</a>
+      <a href="../vulnerability.html">Vulnerability</a>
+      <a class="active" href="../mitigation.html">Mitigation</a>
+    </nav>
+  </header>
+  <nav class="subnav" aria-label="缓解措施导航">
+    <a href="1-Model.html">01 Model</a>
+    <a href="2-Router.html">02 Router</a>
+    <a class="active" href="3-User.html">03 User</a>
+  </nav>
+
+  <main class="report">
+    <aside class="rail">
+      <strong>Mitigation 03</strong><br>
+      User-side QoS audit<br><br>
+      <strong>成熟度</strong><br>
+      低成本告警：可部署<br>
+      单次争议裁决：不足
+    </aside>
+    <article class="article">
+      <p class="kicker">User-side / 03</p>
+      <h1>检测 QoS 异常</h1>
+
+      <div class="verdict">
+        <small>调研结论</small>
+        <p>用户可以通过随机模型探针、任务金丝雀、时延、调用图和成本—质量基线发现持续异常；这些信号部署成本低、无需服务方配合，但只能给出概率告警，不能独立证明单次调用或账单欺诈。</p>
+      </div>
+
+      <section>
+        <h2>六类可观测信号</h2>
+        <div class="signal-grid">
+          <div class="signal-card"><small>Identity</small><h3>响应与模型</h3><p>随机插入 LLMmap/RUT 探针，检测版本、量化、微调或混合路由。</p></div>
+          <div class="signal-card"><small>Quality</small><h3>任务成功率</h3><p>按任务族跟踪端到端成功率、工具参数正确率、长上下文检索与安全遵守。</p></div>
+          <div class="signal-card"><small>Latency</small><h3>时延与缓存</h3><p>比较首 token 时延、前缀长度和重复请求 A/B 分布，检查缓存声明的一致性。</p></div>
+          <div class="signal-card"><small>Execution</small><h3>调用与循环</h3><p>监测 calls/task、retry ratio、tool error ratio、p95 steps 与重复子图。</p></div>
+          <div class="signal-card"><small>Usage</small><h3>token 与费用</h3><p>跟踪 tokens/success、reasoning/output ratio，并按公开价格重算可见部分。</p></div>
+          <div class="signal-card"><small>Joint baseline</small><h3>成本—质量前沿</h3><p>同类任务成本持续上升而质量不升时触发审计，避免只盯月度总额。</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>顶会依据</h2>
+        <ul class="evidence-list">
+          <li>
+            <span class="paper-meta">USENIX Security 2025 / ICLR 2026 · Identity</span>
+            <h3>LLMmap 与 RUT</h3>
+            <p>LLMmap 对 42 个模型版本取得超过 95% 的识别准确率，部分场景仅需约 8 次交互；RUT 进一步考虑量化、微调、完整替换以及对审计查询的自适应 reroute/mixing。</p>
+            <a class="source-link" href="https://www.usenix.org/conference/usenixsecurity25/presentation/pasquini" target="_blank" rel="noopener">LLMmap →</a><br>
+            <a class="source-link" href="https://iclr.cc/virtual/2026/poster/10009673" target="_blank" rel="noopener">RUT →</a>
+          </li>
+          <li>
+            <span class="paper-meta">ICLR 2025 · Behavioral drift</span>
+            <h3>Behavioral Shift Auditing</h3>
+            <p>以输出属性的分布变化检测部署后行为漂移并控制假阳性，支持持续监测而非一次性 benchmark；它发现的是“变了”，不能单独解释变化原因。</p>
+            <a class="source-link" href="https://iclr.cc/virtual/2025/poster/28786" target="_blank" rel="noopener">查看会议论文页 →</a>
+          </li>
+          <li>
+            <span class="paper-meta">ICML 2025 · Quality and cache</span>
+            <h3>Compressed LLMs 与 Prompt-cache Auditing</h3>
+            <p>前者显示压缩模型在真实应用中可有约 10–15% 准确率下降；后者从时延分布检测出 7 家提供商的提示缓存。质量和时延都可成为旁证，但都受任务、负载和采样配置影响。</p>
+            <a class="source-link" href="https://proceedings.mlr.press/v267/dong25k.html" target="_blank" rel="noopener">Compressed LLMs →</a><br>
+            <a class="source-link" href="https://proceedings.mlr.press/v267/gu25b.html" target="_blank" rel="noopener">Prompt-cache Auditing →</a>
+          </li>
+          <li>
+            <span class="paper-meta">USENIX Security / NDSS / ICLR 2026 · Resource anomaly</span>
+            <h3>AgentDoS、ThinkTrap 与 Stop Wasting Tokens</h3>
+            <p>三项工作分别证明 Agent 资源漏洞、异常长推理以及轨迹冗余可被检测或压缩，为调用次数、推理时长和 tokens/success 建立异常特征提供依据。</p>
+            <a class="source-link" href="https://www.usenix.org/conference/usenixsecurity26/presentation/luo" target="_blank" rel="noopener">AgentDoS →</a><br>
+            <a class="source-link" href="https://www.ndss-symposium.org/ndss-paper/thinktrap-denial-of-service-attacks-against-black-box-llm-services-via-infinite-thinking/" target="_blank" rel="noopener">ThinkTrap →</a><br>
+            <a class="source-link" href="https://iclr.cc/virtual/2026/poster/10007290" target="_blank" rel="noopener">Stop Wasting Tokens →</a>
+          </li>
+          <li>
+            <span class="paper-meta">ICLR 2024 · Cost-quality frontier</span>
+            <h3>Hybrid LLM 与 Language Model Cascades</h3>
+            <p>两项工作展示了在维持质量的同时减少大模型调用或按不确定性分配计算，为“正常任务应处于何种成本—质量区间”提供方法基础，但其原始目标不是欺诈检测。</p>
+            <a class="source-link" href="https://iclr.cc/virtual/2024/poster/19625" target="_blank" rel="noopener">Hybrid LLM →</a><br>
+            <a class="source-link" href="https://iclr.cc/virtual/2024/poster/18893" target="_blank" rel="noopener">Language Model Cascades →</a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>建议检测流水线</h2>
+        <pre class="architecture">randomized identity probes
+        ↓
+task canaries + long-term QoS baselines
+        ↓
+latency / call-DAG / token / cost reconstruction
+        ↓
+joint anomaly score + concrete receipt request</pre>
+        <ol class="flow-list">
+          <li>为每个任务族保存难度、声明模型和成功标准，先建立自然波动范围。</li>
+          <li>将模型探针随机混入真实流量，降低服务方只对固定审计题切换真模型的机会。</li>
+          <li>同时检测质量、时延、步骤、token 和费用；单指标异常只用于提示，不直接定罪。</li>
+          <li>告警输出应列明可疑调用与需要服务方披露的 receipt，而不是只给一个不透明分数。</li>
+        </ol>
+        <div class="research-gap">
+          <strong>正确定位</strong>
+          <p>强服务方仍可识别探针，网络、排队和模型随机性也会制造假阳性。QoS 检测应负责“发现并触发争议”，模型证明与可审计日志负责“复核与裁决”。</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>HONESTY · MITIGATION 03 · REVIEWED 2026-08-31</footer>
+</div>
+</body>
+</html>

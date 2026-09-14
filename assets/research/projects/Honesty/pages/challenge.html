@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Challenge — Honesty</title><link rel="stylesheet" href="../style.css">
+</head>
+<body><div class="shell">
+  <header class="topbar"><a class="brand" href="../home.html">Honesty</a><nav class="tabs" aria-label="研究章节"><a class="active" href="challenge.html">Challenge</a><a href="vulnerability.html">Vulnerability</a><a href="mitigation.html">Mitigation</a></nav></header>
+  <main class="report">
+    <aside class="rail"><strong>01 / Challenge</strong><br>Research question<br>Usage · Cost · Identity</aside>
+    <article class="article">
+      <p class="kicker">Problem statement</p><h1>Challenge</h1>
+      <section id="challenge-1">
+        <p class="kicker">Challenge 01</p><h2>商用 Agent 的用量与计费可信困境</h2>
+        <h3>问题陈述</h3>
+        <p>商用 Agent 的费用通常由模型调用产生的 token 用量决定。用户虽然可以获得会话记录、用量数据、模型价格和最终账单，但这些信息主要由系统内部自行报告，尚未形成可独立验证的证据链。</p>
+        <p>完整的计费过程涉及三个主体：</p>
+        <ol><li><strong>Agent 或本地会话系统：</strong>记录请求、上下文和模型调用。</li><li><strong>模型提供商：</strong>统计输入、输出、缓存命中及其他类别的 token。</li><li><strong>计费系统：</strong>依据模型、token 类别和价格规则计算费用。</li></ol>
+        <p>设三个环节分别满足：</p>
+        <ul><li>(A)：Agent 完整、诚实地记录实际调用；</li><li>(M)：模型提供商准确地统计并分类 token；</li><li>(B)：计费系统正确地应用公开价格。</li></ul>
+        <p>则端到端的用量与费用可信性要求：</p><div class="formula">T = A ∧ M ∧ B</div>
+        <p>只要任一环节不诚实、发生错误或无法核查，用户就不能确认某次会话的真实 token 用量是否与最终费用一致。</p>
+        <h3>核心不可验证性</h3>
+        <p>公开价格并不足以支持独立审计。用户还必须知道各类 token 的真实数量及比例，特别是普通输入、缓存命中、缓存写入、输出及推理 token。若缓存命中用量与总用量的比例不透明，即使总费用和单价已知，用户仍难以反推出真实用量并核对账单。</p>
+        <p>现有产品通常提供用量字段、控制台统计或账单明细，但这些数据与费用往往来自同一服务方。它们支持对账，却不能构成独立验证。用户通常无法取得一条可验证的证据链，将本地会话、模型侧 token 统计和最终收费逐项绑定。</p>
+        <h3>结论</h3>
+        <p>当前商用 Agent 的 token 计费主要建立在联合信任之上，而不是可验证保证之上。用户必须同时信任本地会话记录、模型提供商的计量结果和计费规则的执行。只有三者均诚实且正确时，usage 与 cost 的对应关系才完全可信。</p>
+      </section>
+      <section id="challenge-2">
+        <p class="kicker">Challenge 02</p><h2>第三方 Agent 与 Token 中转服务的可信问题</h2>
+        <h3>问题陈述</h3>
+        <p>当用户直接使用权威模型提供商的服务时，token 统计、模型身份和费用计算仍依赖对服务商的信任，但这种风险可以归因于权威提供商本身。</p>
+        <p>使用第三方 token 中转服务或定制化 Agent 时，用户面临相同的用量与计费可信问题，却通常缺少同等程度的透明度和验证手段。第三方服务不仅负责转发模型请求，还可能直接接触会话内容、上下文和运行状态。因此，它们具有类似中间人攻击者的能力，可以修改请求、响应或 Agent 的执行过程。</p>
+        <p>当第三方 token 服务商或 Agent 不可信时，可能实施以下行为：</p>
+        <ol><li><strong>干扰正常执行：</strong>阻止或破坏正常的 Agent runtime action，诱发重试、循环或额外调用，从而扩大 token 用量。</li><li><strong>插入冗余内容：</strong>向会话、上下文或模型请求中加入不必要的信息，从而增加 token 用量和费用。</li><li><strong>虚假声明模型身份：</strong>实际调用较弱或成本较低的模型，却声称使用了更先进的模型，从中获取额外利益。</li></ol>
+        <p>这些行为可能同时影响服务质量、token 用量和最终费用。由于用户通常无法独立验证模型身份、完整上下文和实际调用过程，因此也难以区分正常系统开销、实现缺陷和主动攻击。</p>
+        <h3>Vulnerability / 具体行为</h3>
+        <ul class="linked-list"><li><a href="vulnerability/1.html"><span class="item-no">01</span><span class="item-title">干扰正常执行</span><span class="item-note">Runtime interference</span></a></li><li><a href="vulnerability/2.html"><span class="item-no">02</span><span class="item-title">插入冗余内容</span><span class="item-note">Content injection</span></a></li><li><a href="vulnerability/3.html"><span class="item-no">03</span><span class="item-title">虚假声明模型身份</span><span class="item-note">Model substitution</span></a></li></ul>
+        <h3>预设的缓解方向</h3>
+        <p>后续研究可以从三个角度考察缓解方案：</p>
+        <ol><li><strong>模型提供商：</strong>提供可验证的模型水印或其他证明机制，使用户能够验证会话中的信息或输出是否由所声明的模型产生。</li><li><strong>第三方 token 服务商与 Agent：</strong>提供可审计的调用日志，记录模型身份、上下文变更、运行过程、token 分类和费用计算。</li><li><strong>用户：</strong>通过响应质量、任务成功率、运行延迟、调用次数和成本异常等服务质量指标进行检查。</li></ol>
+        <p>以上内容仅为预设的缓解方向，其可行性、可靠性和覆盖范围仍需进一步调研。</p>
+        <h3>Mitigation / 研究角度</h3>
+        <ul class="linked-list"><li><a href="mitigation/1-Model.html"><span class="item-no">01</span><span class="item-title">模型提供商</span><span class="item-note">Model proof</span></a></li><li><a href="mitigation/2-Router.html"><span class="item-no">02</span><span class="item-title">Token 中转服务与 Agent</span><span class="item-note">Auditable routing</span></a></li><li><a href="mitigation/3-User.html"><span class="item-no">03</span><span class="item-title">用户</span><span class="item-note">QoS inspection</span></a></li></ul>
+      </section>
+    </article>
+  </main>
+  <footer>HONESTY · CHALLENGE</footer>
+</div></body>
+</html>

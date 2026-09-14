@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 模型提供商证明 — Honesty</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="../../home.html">Honesty</a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="../challenge.html">Challenge</a>
+      <a href="../vulnerability.html">Vulnerability</a>
+      <a class="active" href="../mitigation.html">Mitigation</a>
+    </nav>
+  </header>
+  <nav class="subnav" aria-label="缓解措施导航">
+    <a class="active" href="1-Model.html">01 Model</a>
+    <a href="2-Router.html">02 Router</a>
+    <a href="3-User.html">03 User</a>
+  </nav>
+
+  <main class="report">
+    <aside class="rail">
+      <strong>Mitigation 01</strong><br>
+      Provider proof<br><br>
+      <strong>成熟度</strong><br>
+      单项机制：已有原型<br>
+      端到端组合：研究空白
+    </aside>
+    <article class="article">
+      <p class="kicker">Provider-side / 01</p>
+      <h1>证明模型身份</h1>
+
+      <div class="verdict">
+        <small>调研结论</small>
+        <p>没有一种现有机制能单独完成“模型身份、真实执行、输出归属、token 计量与费用”五项证明。水印适合来源线索，黑盒指纹适合外部抽查，ZK/TEE 提供更强执行保证；普通数字签名只能证明提供商认可一份收据。</p>
+      </div>
+
+      <section>
+        <h2>四类机制，各自证明什么</h2>
+        <div class="signal-grid">
+          <div class="signal-card"><small>Watermark</small><h3>文本水印</h3><p>在输出中留下统计信号，便于大规模来源筛查；但不天然绑定模型版本、完整计算或账单。</p></div>
+          <div class="signal-card"><small>Fingerprint</small><h3>模型指纹</h3><p>用特制查询或内部表征识别版本和谱系；黑盒结果是统计证据，白盒方法又难用于闭源 API。</p></div>
+          <div class="signal-card"><small>Verifiable inference</small><h3>零知识证明</h3><p>把输入、输出与承诺权重的计算绑定，保证最强；目前证明成本、模型规模和语义完整性仍是挑战。</p></div>
+          <div class="signal-card"><small>Attestation</small><h3>TEE 与抽样审计</h3><p>在可信执行环境中核验部分执行块，适合现代专有模型；保证依赖硬件根、抽样率和完整日志。</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>代表性顶会工作</h2>
+        <ul class="evidence-list">
+          <li>
+            <span class="paper-meta">ICLR 2024 / USENIX Security 2026 · Watermark</span>
+            <h3>Unbiased Watermark 与 PVMark</h3>
+            <p>前者在不改变输出概率分布的目标下设计文本水印；后者用零知识证明公开验证水印检测而不泄露密钥。二者证明“可追踪、可公开核验”可行，但都不等价于完整模型执行证明。</p>
+            <a class="source-link" href="https://iclr.cc/virtual/2024/poster/17572" target="_blank" rel="noopener">Unbiased Watermark →</a><br>
+            <a class="source-link" href="https://www.usenix.org/conference/usenixsecurity26/presentation/duan" target="_blank" rel="noopener">PVMark →</a>
+          </li>
+          <li>
+            <span class="paper-meta">USENIX Security 2025 / ICLR 2026 · Fingerprint</span>
+            <h3>LLMmap 与 RUT</h3>
+            <p>LLMmap 用少量黑盒交互识别模型版本；RUT 检测完整、量化和微调替换并考虑审计规避。它们适合独立抽查，却不能为每个生产调用签发确定性证明。</p>
+            <a class="source-link" href="https://www.usenix.org/conference/usenixsecurity25/presentation/pasquini" target="_blank" rel="noopener">LLMmap →</a><br>
+            <a class="source-link" href="https://iclr.cc/virtual/2026/poster/10009673" target="_blank" rel="noopener">RUT →</a>
+          </li>
+          <li>
+            <span class="paper-meta">ACM CCS 2024 / USENIX Security 2025 · Zero knowledge</span>
+            <h3>zkLLM 与 zkGPT</h3>
+            <p>两项工作把 LLM 推理转化为可验证计算，并直接面向私有权重和小模型冒充问题。现有实验规模与生产级前沿模型之间仍有明显工程距离。</p>
+            <a class="source-link" href="https://doi.org/10.1145/3658644.3670334" target="_blank" rel="noopener">zkLLM →</a><br>
+            <a class="source-link" href="https://www.usenix.org/conference/usenixsecurity25/presentation/qu-zkgpt" target="_blank" rel="noopener">zkGPT →</a>
+          </li>
+          <li>
+            <span class="paper-meta">USENIX Security 2026 / IEEE S&amp;P 2026 · Audit and limits</span>
+            <h3>AFTUNE 与 Hollow-LLM</h3>
+            <p>AFTUNE 以轻量轨迹和 TEE spot check 降低专有模型审计成本；Hollow-LLM 则警示：证明约束若不完整，攻击者仍可能以小模型成本通过验证。</p>
+            <a class="source-link" href="https://www.usenix.org/conference/usenixsecurity26/presentation/jin" target="_blank" rel="noopener">AFTUNE →</a><br>
+            <a class="source-link" href="https://arxiv.org/abs/2607.28884" target="_blank" rel="noopener">Hollow-LLM →</a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Honesty 的组合证明</h2>
+        <p>可行方向不是在水印、指纹和证明中三选一，而是给不同验证目标分层：</p>
+        <pre class="architecture">provider signature
+└─ binds request_id, model/version/config, input/output commitments
+   ├─ ZK proof or TEE attestation of execution
+   ├─ public-verifiable watermark for copied downstream text
+   └─ transparency-log inclusion proof for later audit</pre>
+        <ol class="flow-list">
+          <li>签名固定收据语义，防止提供商事后否认 model、config、request 与 output 的绑定。</li>
+          <li>ZK 或 TEE 证明实际执行与承诺一致；验证条件必须覆盖有效权重和真实工作量。</li>
+          <li>公开可验证水印在文本离开原会话后保留来源线索。</li>
+          <li>透明日志记录承诺与撤销，防止针对不同用户展示不一致事实。</li>
+        </ol>
+        <div class="research-gap">
+          <strong>仍缺少的关键绑定</strong>
+          <p>顶会现有方案尚未把上述证明与 tokenizer、input/cache/reasoning/output token 分类、价格表版本和发票聚合统一绑定。这正是 Honesty 可形成系统贡献的位置。</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>HONESTY · MITIGATION 01 · REVIEWED 2026-08-31</footer>
+</div>
+</body>
+</html>

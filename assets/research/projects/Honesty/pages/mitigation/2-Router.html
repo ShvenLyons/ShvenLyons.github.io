@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 Agent 与中转服务审计 — Honesty</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="../../home.html">Honesty</a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="../challenge.html">Challenge</a>
+      <a href="../vulnerability.html">Vulnerability</a>
+      <a class="active" href="../mitigation.html">Mitigation</a>
+    </nav>
+  </header>
+  <nav class="subnav" aria-label="缓解措施导航">
+    <a href="1-Model.html">01 Model</a>
+    <a class="active" href="2-Router.html">02 Router</a>
+    <a href="3-User.html">03 User</a>
+  </nav>
+
+  <main class="report">
+    <aside class="rail">
+      <strong>Mitigation 02</strong><br>
+      Auditable router<br><br>
+      <strong>成熟度</strong><br>
+      轨迹安全审计：已有<br>
+      计费透明日志：空白
+    </aside>
+    <article class="article">
+      <p class="kicker">Agent &amp; router / 02</p>
+      <h1>生成可审计日志</h1>
+
+      <div class="verdict">
+        <small>调研结论</small>
+        <p>顶会研究已经提供执行轨迹、策略审计、身份授权和上下文归因等可复用部件；但还没有系统把模型身份、完整上下文变更、调用 DAG、token 分类、价格规则和最终发票绑定为用户可独立验证的不可篡改日志。</p>
+      </div>
+
+      <section>
+        <h2>现有能力拼图</h2>
+        <ul class="evidence-list">
+          <li>
+            <span class="paper-meta">USENIX Security 2026 · Verifiable execution trace</span>
+            <h3>AFTUNE</h3>
+            <p>为云端专有模型生成轻量执行轨迹，并在 TEE 中抽样验证执行块是否遵循约定配置；它最接近服务商侧可核验日志，但未覆盖 token 分类与发票。</p>
+            <a class="source-link" href="https://www.usenix.org/conference/usenixsecurity26/presentation/jin" target="_blank" rel="noopener">查看会议论文页 →</a>
+          </li>
+          <li>
+            <span class="paper-meta">ACM CCS 2025 · End-to-end system trace</span>
+            <h3>AgentSentinel</h3>
+            <p>把任务上下文与系统 trace 关联，在 computer-use Agent 执行敏感操作前审计。其结果支持“上下文与真实系统动作可以联合检查”，但 trace 的完整性仍依赖采集层。</p>
+            <a class="source-link" href="https://doi.org/10.1145/3719027.3765064" target="_blank" rel="noopener">查看论文 →</a>
+          </li>
+          <li>
+            <span class="paper-meta">USENIX Security 2026 · Trajectory policy audit</span>
+            <h3>MATE</h3>
+            <p>联合编码自然语言安全策略和 mobile-agent 轨迹，在超过 14 万条轨迹上训练，并在真实设备轨迹上达到超过 95% 的审计准确率。它回答“做了什么、是否违规”，但不证明日志没有被删改。</p>
+            <a class="source-link" href="https://www.usenix.org/conference/usenixsecurity26/presentation/jiang-changyue" target="_blank" rel="noopener">查看会议论文页 →</a>
+          </li>
+          <li>
+            <span class="paper-meta">NDSS 2026 · Identity and authorization</span>
+            <h3>SAGA</h3>
+            <p>通过注册 Agent 身份、策略与密码学访问 token 治理 Agent 间交互，为跨主体日志建立身份基础；其中心 Provider 架构不包含 token/计费账本。</p>
+            <a class="source-link" href="https://www.ndss-symposium.org/ndss-paper/saga-a-security-architecture-for-governing-ai-agentic-systems/" target="_blank" rel="noopener">查看会议论文页 →</a>
+          </li>
+          <li>
+            <span class="paper-meta">USENIX Security / IEEE S&amp;P 2026 · Context attribution</span>
+            <h3>AttriGuard、AttnTrace 与 PromptLocate</h3>
+            <p>三者分别通过反事实重放、注意力 traceback 和污染数据定位解释“哪个上下文触发了动作”。这些解释可以成为审计事件，但本身不保证原始日志完整。</p>
+            <a class="source-link" href="https://www.usenix.org/conference/usenixsecurity26/presentation/he-yu" target="_blank" rel="noopener">AttriGuard →</a><br>
+            <a class="source-link" href="https://arxiv.org/abs/2508.03793" target="_blank" rel="noopener">AttnTrace →</a><br>
+            <a class="source-link" href="https://arxiv.org/abs/2510.12252" target="_blank" rel="noopener">PromptLocate →</a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>统一事件 DAG</h2>
+        <p>Honesty 可把每次运行表示为 append-only event DAG，而非只保存最终 prompt 或汇总 usage：</p>
+        <pre class="architecture">session contract
+├─ context diff: system / user / tool / RAG / memory
+├─ decision: route / tool / terminate / retry + reason
+├─ model call: parent_id + model/config + input/output commitments
+│  └─ token meter: uncached / cache-write / cache-read / reasoning / output
+├─ price rule: table version + discount + rounding + currency
+└─ invoice: per-call fee + aggregate root + inclusion proof</pre>
+        <div class="meta-grid">
+          <div><small>完整性</small>序号、hash chain 与 Merkle root 暴露删改</div>
+          <div><small>来源真实性</small>用户、Agent、模型商、计费方分别签名</div>
+          <div><small>隐私</small>默认提交 commitment，争议时选择性披露</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>验证流程</h2>
+        <ol class="flow-list">
+          <li>用户签名原始任务与合同版本；Agent 为每次上下文增删记录来源和 diff。</li>
+          <li>每个路由、工具调用、失败和重试都引用父事件，形成不可静默截断的调用图。</li>
+          <li>模型提供商为调用收据签名，并用 ZK/TEE 证明模型和计量器执行。</li>
+          <li>独立验证器依据当时价格表重算每项费用，再核对发票聚合根。</li>
+        </ol>
+        <div class="research-gap">
+          <strong>核心研究空白</strong>
+          <p>普通日志由潜在恶意 Router 自己生成时可以选择性遗漏。新系统必须引入独立观测点、硬件信任根或跨主体签名，并首次给 token 分类计数器和价格计算提供可验证语义。</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>HONESTY · MITIGATION 02 · REVIEWED 2026-08-31</footer>
+</div>
+</body>
+</html>
