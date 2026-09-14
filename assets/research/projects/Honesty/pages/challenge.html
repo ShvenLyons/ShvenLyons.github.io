@@ -43,6 +43,12 @@
         <h3>Mitigation / 研究角度</h3>
         <ul class="linked-list"><li><a href="mitigation/1-Model.html"><span class="item-no">01</span><span class="item-title">模型提供商</span><span class="item-note">Model proof</span></a></li><li><a href="mitigation/2-Router.html"><span class="item-no">02</span><span class="item-title">Token 中转服务与 Agent</span><span class="item-note">Auditable routing</span></a></li><li><a href="mitigation/3-User.html"><span class="item-no">03</span><span class="item-title">用户</span><span class="item-note">QoS inspection</span></a></li></ul>
       </section>
+      <aside class="research-gap" id="audit-protection-tip" aria-labelledby="audit-protection-title">
+        <strong id="audit-protection-title">Tip · 审计可验证性与模型保护的冲突</strong>
+        <p>本项目将以下冲突视为当前审计缺口的根本困境：一方面，模型提供商尚未向用户提供足以独立核验模型身份、实际执行过程和计费用量的可靠审计凭证，用户因此仍需依赖服务方的自行报告。</p>
+        <p>另一方面，为降低模型窃取（model stealing）和未经授权的模型蒸馏风险，模型提供商也有必要保护内部推理信息；隐藏思维链（hidden thinking）以及限制可能泄露模型能力的凭证内容，是这一保护需求下的选择。</p>
+        <p>用户需要足够的证据进行验证，提供商却需要限制敏感信息暴露。<b>这两种需求之间的冲突，是本项目认为目前缺少行之有效的验证核查方法的最大困境。</b>关键研究问题是：如何在不暴露完整思维链和模型敏感信息的前提下，仍提供可靠、可独立验证的审计凭证？</p>
+      </aside>
     </article>
   </main>
   <footer>HONESTY · CHALLENGE</footer>
