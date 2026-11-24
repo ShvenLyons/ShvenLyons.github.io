@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>论文中英对照 — Honesty</title>
+  <style>
+    :root { color-scheme: light; --paper: #f5f4ef; --ink: #171714; --muted: #6c6b64; --line: #d9d7ce; --accent: #b73b24; }
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr); background: var(--paper); color: var(--ink); font: 16px/1.8 system-ui, "PingFang SC", sans-serif; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .85rem clamp(1rem, 3vw, 3rem); border-bottom: 1px solid var(--ink); }
+    .brand { color: inherit; font: 1.3rem Georgia, serif; text-decoration: none; }
+    .title { margin: 0; color: var(--muted); font-size: .8rem; text-align: right; }
+    nav { display: flex; align-items: center; justify-content: center; gap: .8rem; padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
+    button, select { min-height: 2.5rem; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: inherit; font: inherit; font-size: .85rem; }
+    button { min-width: 2.6rem; cursor: pointer; }
+    button:hover:not(:disabled), select:hover { border-color: var(--accent); }
+    button:disabled { opacity: .35; cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    output { min-width: 3rem; text-align: center; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    main { min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 1600px); margin: 0 auto; background: #fff; }
+    .column { min-height: 0; overflow: auto; padding: clamp(1rem, 3vw, 3rem); scrollbar-gutter: stable; }
+    .column:first-child { border-right: 1px solid var(--line); }
+    .column-label { display: block; margin-bottom: .35rem; color: var(--accent); font-size: .7rem; font-weight: 700; letter-spacing: .12em; }
+    h1, h2 { margin: 0 0 1.8rem; font-size: 1.15rem; line-height: 1.5; font-weight: 600; }
+    h3 { margin: 1.7rem 0 .6rem; font-size: 1rem; }
+    p { margin: 0 0 1.6rem; overflow-wrap: anywhere; }
+    .paragraph-number { display: block; margin-bottom: .35rem; color: var(--muted); font-size: .7rem; font-weight: 500; letter-spacing: .08em; }
+    [lang="en"] p { line-height: 1.75; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      .topbar { gap: 1rem; padding: .6rem 1rem; }
+      .title { max-width: 16rem; font-size: .68rem; }
+      nav { gap: .6rem; padding: .45rem .75rem; }
+      main { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+      .column:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+      h1, h2 { margin-bottom: 1rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="home.html" aria-label="返回 Honesty 项目首页">Honesty ←</a>
+    <p class="title">Service Honesty and Information Privacy<br>论文中英对照</p>
+  </header>
+  <nav aria-label="中英对照分页">
+    <button type="button" id="prev" aria-label="上一页">←</button>
+    <label class="sr-only" for="page-select">选择阅读页</label>
+    <select id="page-select"></select>
+    <output id="count" aria-live="polite" aria-atomic="true"></output>
+    <button type="button" id="next" aria-label="下一页">→</button>
+  </nav>
+  <main aria-label="论文中英对照内容">
+    <section class="column" lang="zh-CN" aria-labelledby="zh-heading" tabindex="0">
+      <span class="column-label">中文</span>
+      <h1 id="zh-heading"></h1>
+      <div id="zh-content"></div>
+    </section>
+    <section class="column" lang="en" aria-labelledby="en-heading" tabindex="0">
+      <span class="column-label">ENGLISH</span>
+      <h2 id="en-heading"></h2>
+      <div id="en-content"></div>
+    </section>
+  </main>
+  <noscript>请启用 JavaScript 以阅读摘要与 Introduction 的中英对照。</noscript>
+  <script id="paper-data" type="application/json">{
+  "title": "SoK: Service Honesty and Information Privacy in Agentic AI Systems",
+  "pages": [
+    {
+      "id": "abstract",
+      "label": "摘要 · Abstract",
+      "zhTitle": "摘要",
+      "enTitle": "Abstract",
+      "paragraphs": [
+        {
+          "zh": "模型规模及其可获取性的限制，使智能体系统需要通过远程服务访问大语言模型（LLM）。直连访问将用户侧应用与模型执行分离，而中间服务进一步承担路由、消息处理和记录生成方面的决策。这些关系既影响实际交付的服务，也影响任务过程中暴露的信息。本文通过对用户、智能体应用与环境、模型提供商，以及集成度逐步提高的 API Proxy、LLM Router 和 LLM Gateway 进行建模，系统梳理这一框架下的服务诚实性与信息隐私问题。分析将服务承诺、信息权限和可观测记录与具体的验证困难联系起来。除服务虚假声明、未经授权的信息披露和共享状态泄露等风险外，token 计量还提供了一个详细的诚实性案例。本文从所针对的属性、提供的证据、部署责任和仍然依赖的假设等方面比较现有缓解措施。这一比较揭示了内部一致的报告与关联实际执行的证据之间的区别，以及审计透明度与敏感信息保护之间的矛盾。这些发现引出了围绕智能体服务边界的证据覆盖范围、隔离和受控披露的研究议程。",
+          "en": "Agentic systems need to access large language models (LLM) through remote services due to the model scale and restricted availability. Direct access separates the user-side application from model execution, while intermediaries add decisions about routing, message processing, and record generation. These relationships affect both the service delivered and the information exposed during a task. This systematization examines service honesty and information privacy in that framework by modeling users, agent applications & environments, model providers, progressively integrated API proxies, LLM routers, and LLM gateways. The analysis relates service commitments, information permissions, and observable records to concrete verification challenges. Token accounting provides a detailed honesty case, alongside risks involving service misrepresentation, unauthorized disclosure, and shared-state leakage. Existing mitigations are compared by the property addressed, evidence supplied, deployment responsibilities, and remaining assumptions. The resulting comparison identifies the distinction between internally consistent reports and execution-linked evidence, and the tension between audit transparency and protection of sensitive information. These findings motivate a research agenda on evidence coverage, isolation, and controlled disclosure across agent service boundaries."
+        }
+      ]
+    },
+    {
+      "id": "introduction-1",
+      "label": "Introduction · 第 1–3 段",
+      "zhTitle": "引言 · 第 1–3 段",
+      "enTitle": "1. Introduction · Paragraphs 1–3",
+      "paragraphs": [
+        {
+          "number": 1,
+          "en": "Agentic AI systems use large language models (LLMs) to interpret their environments, plan actions, and operate tools. They extend model capabilities beyond text generation to interaction with applications, web services, and computing environments. The scale and restricted availability of many advanced commercial LLMs make deployment on user devices impractical. Agent applications using these models consequently invoke remote APIs, either directly or through services that provide access to upstream model providers.",
+          "zh": "智能体 AI 系统利用大语言模型（LLM）理解环境、规划行动并操作工具，将模型能力从文本生成拓展到与应用程序、Web 服务和计算环境的交互。许多先进商业 LLM 规模庞大且获取受限，难以部署在用户设备上。因此，使用这些模型的智能体应用会调用远程 API，或直接访问模型提供商，或通过提供上游模型访问能力的服务进行调用。"
+        },
+        {
+          "number": 2,
+          "en": "Remote model access distributes service delivery across parties with different information and control. The user supplies objectives and data, the application constructs requests, and the model provider performs inference. An intermediary may additionally select models, transform messages, and consolidate records. These parties observe different contexts, responses, and records. The user needs evidence of service delivery and the handling of submitted information.",
+          "zh": "远程模型访问使服务交付分散在信息和控制权各不相同的参与方之间。用户提供目标与数据，应用构造请求，模型提供商执行推理。中间实体还可能选择模型、变换消息并汇总记录。各参与方可见的上下文、响应和记录并不相同。用户需要有关服务交付及所提交信息处理情况的证据。"
+        },
+        {
+          "number": 3,
+          "en": "These relationships motivate two objectives: service honesty and information privacy. A service can misrepresent its model, configuration, or usage, while a party handling requests can disclose information beyond the authorized recipients or purposes. Measurements of shadow APIs report behavioral discrepancies and evidence consistent with deceptive model claims [10]. Research on malicious intermediaries separately documents response manipulation and exposure of test credentials [6]. These findings concern different service properties and require different forms of evidence.",
+          "zh": "这些关系引出两个目标：服务诚实性与信息隐私。服务可能对其模型、配置或用量作出虚假声明，而处理请求的参与方可能向未经授权的接收方披露信息，或将信息用于未经授权的目的。对影子 API 的测量发现了行为差异，以及与欺骗性模型声明相符的证据 [10]。针对恶意中间实体的研究则另外记录了响应操纵和测试凭证暴露 [6]。这些发现涉及不同的服务属性，需要不同形式的证据。"
+        }
+      ]
+    },
+    {
+      "id": "introduction-2",
+      "label": "Introduction · 第 4–6 段",
+      "zhTitle": "引言 · 第 4–6 段",
+      "enTitle": "1. Introduction · Paragraphs 4–6",
+      "paragraphs": [
+        {
+          "number": 4,
+          "en": "Privacy also depends on service mechanisms that are not visible in the returned answer. For example, timing differences in shared prompt caches can reveal information about another user's input [1]. The same request path can therefore create an honesty question about what service was delivered and a privacy question about what information another party could learn. Understanding these questions requires a model of service relationships, information visibility, and the commitments under which processing occurs.",
+          "zh": "隐私还取决于返回答案中不可见的服务机制。例如，共享提示缓存中的时间差异可以泄露其他用户的输入信息 [1]。因此，同一条请求路径既可能引出实际交付了何种服务的诚实性问题，也可能引出其他参与方能够获知何种信息的隐私问题。理解这些问题，需要对服务关系、信息可见性以及处理所依据的承诺进行建模。"
+        },
+        {
+          "number": 5,
+          "en": "This systematization examines service honesty and information privacy in agentic systems that access remote models. The comparison concerns mechanisms through which the modeled parties deliver services, handle information, and produce evidence. Each study is related to an affected asset, an actor's capabilities, a service or authorization boundary, and the evidence supporting its claims. Studies that expose the same failure through different interfaces or payloads are compared within the same mechanism family.",
+          "enHeading": "Scope and Approach",
+          "zhHeading": "范围与分析方法",
+          "zh": "本文系统梳理访问远程模型的智能体系统中的服务诚实性与信息隐私问题。比较关注建模中各参与方用于交付服务、处理信息和生成证据的机制。每项研究均联系到受影响的资产、行为主体的能力、服务或授权边界，以及支持其结论的证据。通过不同接口或载荷暴露同一失效问题的研究，将在同一机制类别内进行比较。"
+        },
+        {
+          "number": 6,
+          "en": "The analysis asks how information and control are distributed, which service mechanisms undermine the two objectives, and what existing protections establish under their stated assumptions. Market observations, controlled attacks, statistical tests, and execution proofs retain their distinct evidential roles. Section 2 introduces the entities and objectives; Sections 3–5 connect assurance difficulties, vulnerabilities, and mitigations. Section 6 relates verification requirements to the protection of sensitive information.",
+          "zh": "分析围绕以下问题展开：信息与控制权如何分布，哪些服务机制会损害这两个目标，以及现有保护措施在其假设条件下究竟能够确立什么。市场观察、受控攻击、统计检验和执行证明各自保留不同的证据作用。第 2 节介绍实体与目标；第 3–5 节将保障目标所面临的困难、漏洞和缓解措施联系起来。第 6 节讨论验证要求与敏感信息保护之间的关系。"
+        }
+      ]
+    }
+  ]
+}</script>
+  <script>
+    const { pages } = JSON.parse(document.getElementById('paper-data').textContent);
+    const select = document.getElementById('page-select');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const count = document.getElementById('count');
+    let page = 0;
+
+    pages.forEach((entry, index) => {
+      const option = document.createElement('option');
+      option.value = index;
+      option.textContent = entry.label;
+      select.append(option);
+    });
+
+    function render() {
+      const entry = pages[page];
+      ['zh', 'en'].forEach(language => {
+        document.getElementById(`${language}-heading`).textContent = entry[`${language}Title`];
+        const content = document.getElementById(`${language}-content`);
+        const nodes = [];
+        entry.paragraphs.forEach(paragraph => {
+          if (paragraph[`${language}Heading`]) {
+            const heading = document.createElement('h3');
+            heading.textContent = paragraph[`${language}Heading`];
+            nodes.push(heading);
+          }
+          const p = document.createElement('p');
+          if (paragraph.number) {
+            const number = document.createElement('span');
+            number.className = 'paragraph-number';
+            number.textContent = String(paragraph.number).padStart(2, '0');
+            number.setAttribute('aria-hidden', 'true');
+            p.append(number);
+          }
+          p.append(document.createTextNode(paragraph[language]));
+          nodes.push(p);
+        });
+        content.replaceChildren(...nodes);
+        content.closest('section').scrollTop = 0;
+      });
+      select.value = page;
+      count.textContent = `${page + 1} / ${pages.length}`;
+      prev.disabled = page === 0;
+      next.disabled = page === pages.length - 1;
+      document.title = `${entry.label} · 中英对照 — Honesty`;
+    }
+
+    function goTo(index) {
+      page = Math.max(0, Math.min(pages.length - 1, index));
+      history.replaceState(null, '', `#${pages[page].id}`);
+      render();
+    }
+
+    function readHash() {
+      const index = pages.findIndex(entry => `#${entry.id}` === location.hash);
+      page = index < 0 ? 0 : index;
+      render();
+    }
+
+    prev.addEventListener('click', () => goTo(page - 1));
+    next.addEventListener('click', () => goTo(page + 1));
+    select.addEventListener('change', () => goTo(Number(select.value)));
+    window.addEventListener('hashchange', readHash);
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('select, input, textarea, [contenteditable]')) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(page + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    readHash();
+  </script>
+</body>
+</html>
