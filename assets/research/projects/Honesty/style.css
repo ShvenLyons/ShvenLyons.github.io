@@ -50,6 +50,8 @@ h1 { max-width: 850px; margin: 0; font-size: clamp(3.2rem, 8vw, 7.5rem); line-he
 .article ol, .article ul { margin: 20px 0; padding-left: 1.4rem; }
 .article li { padding-left: .45rem; margin-bottom: 13px; }
 .formula { margin: 32px 0; padding: 26px; border: 1px solid var(--ink); background: var(--surface); font-family: Georgia, serif; font-size: 1.7rem; text-align: center; }
+.case-formula { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 10px 24px; font-size: clamp(1.05rem, 2.3vw, 1.45rem); line-height: 1.5; }
+.case-formula > span { display: inline-block; max-width: 100%; }
 .linked-list { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
 .linked-list li { margin: 0; padding: 0; }
 .linked-list a { display: grid; grid-template-columns: 48px 1fr auto; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
